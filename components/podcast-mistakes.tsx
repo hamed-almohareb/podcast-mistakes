@@ -53,29 +53,29 @@ const PodcastMistakes = () => {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   // مصادر صوتية متعددة باللغة العربية
-  const audioSources = [
-    {
-      title: "الحلقة الأولى: أخطاء الإعلانات الكلاسيكية",
-      description: "استمع إلى أكثر الأخطاء الكوميدية في تاريخ الإعلانات",
-      src: "/audio/episode1.mp3",
-      duration: "15:30",
-      date: "2024-01-15",
-    },
-    {
-      title: "الحلقة الثانية: إعلانات السيارات المضحكة",
-      description: "أغرب وأطرف الأخطاء في إعلانات السيارات",
-      src: "/audio/episode2.mp3",
-      duration: "18:45",
-      date: "2024-01-22",
-    },
-    {
-      title: "الحلقة الثالثة: أخطاء الطعام في الإعلانات",
-      description: "كيف يتحول إعلان الطعام إلى كاركة كوميدية",
-      src: "/audio/episode3.mp3",
-      duration: "22:10",
-      date: "2024-01-29",
-    },
-  ]
+ const audioSources = [
+  {
+    title: "الحلقة الأولى: أخطاء الإعلانات الكلاسيكية",
+    description: "استمع إلى أكثر الأخطاء الكوميدية في تاريخ الإعلانات",
+    src: "/audio/episode1.mp3",
+    duration: "3:00", // ← غير إلى 3:00
+    date: "2024-01-15"
+  },
+  {
+    title: "الحلقة الثانية: إعلانات السيارات المضحكة", 
+    description: "أغرب وأطرف الأخطاء في إعلانات السيارات",
+    src: "/audio/episode2.mp3",
+    duration: "3:00", // ← غير إلى 3:00
+    date: "2024-01-22"
+  },
+  {
+    title: "الحلقة الثالثة: أخطاء الطعام في الإعلانات",
+    description: "كيف يتحول إعلان الطعام إلى كاركة كوميدية",
+    src: "/audio/episode3.mp3",
+    duration: "3:00", // ← غير إلى 3:00
+    date: "2024-01-29"
+  }
+];
 
   // مصادر الفيديو
   const videoSources = [
