@@ -139,6 +139,11 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, 'id'>
 
+/**
+ * A function that displays a toast notification.
+ * @param {Toast} props - The properties of the toast.
+ * @returns {{id: string, dismiss: () => void, update: (props: ToasterToast) => void}} An object with the toast's id, a dismiss function, and an update function.
+ */
 function toast({ ...props }: Toast) {
   const id = genId()
 
@@ -168,6 +173,10 @@ function toast({ ...props }: Toast) {
   }
 }
 
+/**
+ * A hook that provides access to the toast state and dismiss function.
+ * @returns {{toasts: ToasterToast[], toast: ({...props}: Toast) => {id: string, dismiss: () => void, update: (props: ToasterToast) => void}, dismiss: (toastId?: string) => void}} An object with the toasts, the toast function, and the dismiss function.
+ */
 function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 

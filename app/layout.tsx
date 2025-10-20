@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   generator: "v0.app",
 }
 
+/**
+ * The root layout for the application.
+ * It sets up the HTML structure, fonts, and analytics.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display in the layout.
+ * @returns {React.ReactElement} The root layout component.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

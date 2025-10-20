@@ -3,22 +3,59 @@
 import React, { useState, useRef } from "react"
 
 // مكونات واجهة المستخدم الأساسية (بدون shadcn/ui)
+/**
+ * A card component that displays content in a container with a shadow and border.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display in the card.
+ * @param {string} [props.className=""] - Additional CSS classes to apply to the card.
+ * @returns {React.ReactElement} The card component.
+ */
 const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`bg-white rounded-lg shadow-md border border-gray-200 ${className}`}>{children}</div>
 )
 
+/**
+ * A card header component that displays content in the header of a card.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display in the card header.
+ * @param {string} [props.className=""] - Additional CSS classes to apply to the card header.
+ * @returns {React.ReactElement} The card header component.
+ */
 const CardHeader = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`p-6 border-b border-gray-200 ${className}`}>{children}</div>
 )
 
+/**
+ * A card title component that displays a title in a card.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display as the card title.
+ * @param {string} [props.className=""] - Additional CSS classes to apply to the card title.
+ * @returns {React.ReactElement} The card title component.
+ */
 const CardTitle = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <h3 className={`text-xl font-bold text-gray-800 ${className}`}>{children}</h3>
 )
 
+/**
+ * A card content component that displays content in the body of a card.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display in the card.
+ * @param {string} [props.className=""] - Additional CSS classes to apply to the card content.
+ * @returns {React.ReactElement} The card content component.
+ */
 const CardContent = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`p-6 ${className}`}>{children}</div>
 )
 
+/**
+ * A button component that can be clicked.
+ * @param {object} props - The props for the component.
+ * @param {React.ReactNode} props.children - The content to display in the button.
+ * @param {() => void} props.onClick - The function to call when the button is clicked.
+ * @param {string} [props.className=""] - Additional CSS classes to apply to the button.
+ * @param {"default" | "secondary"} [props.variant="default"] - The variant of the button.
+ * @returns {React.ReactElement} The button component.
+ */
 const Button = ({
   children,
   onClick,
@@ -43,6 +80,11 @@ const Button = ({
   )
 }
 
+/**
+ * The main component for the Podcast Mistakes application.
+ * It displays the podcast player, episodes, videos, and gallery.
+ * @returns {React.ReactElement} The PodcastMistakes component.
+ */
 const PodcastMistakes = () => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
@@ -120,6 +162,9 @@ const PodcastMistakes = () => {
     { number: "25+", label: "ضيف شرف" },
   ]
 
+  /**
+   * Toggles the playback of the audio.
+   */
   const togglePlayback = () => {
     if (audioRef.current) {
       if (isPlaying) {
@@ -133,18 +178,28 @@ const PodcastMistakes = () => {
     }
   }
 
+  /**
+   * Handles the time update event of the audio player.
+   */
   const handleTimeUpdate = () => {
     if (audioRef.current) {
       setCurrentTime(audioRef.current.currentTime)
     }
   }
 
+  /**
+   * Handles the loaded metadata event of the audio player.
+   */
   const handleLoadedMetadata = () => {
     if (audioRef.current) {
       setDuration(audioRef.current.duration)
     }
   }
 
+  /**
+   * Handles the volume change event of the volume slider.
+   * @param {React.ChangeEvent<HTMLInputElement>} e - The event object.
+   */
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newVolume = Number.parseFloat(e.target.value)
     setVolume(newVolume)
@@ -153,12 +208,21 @@ const PodcastMistakes = () => {
     }
   }
 
+  /**
+   * Handles the change of the audio source.
+   * @param {number} index - The index of the new audio source.
+   */
   const handleAudioSourceChange = (index: number) => {
     setCurrentAudioIndex(index)
     setIsPlaying(false)
     setCurrentTime(0)
   }
 
+  /**
+   * Formats the time in seconds to a string in the format "mm:ss".
+   * @param {number} time - The time in seconds.
+   * @returns {string} The formatted time string.
+   */
   const formatTime = (time: number) => {
     const minutes = Math.floor(time / 60)
     const seconds = Math.floor(time % 60)
