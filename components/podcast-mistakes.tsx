@@ -24,11 +24,13 @@ const Button = ({
   onClick,
   className = "",
   variant = "default",
+  ...props
 }: {
   children: React.ReactNode
-  onClick: () => void
+  onClick?: () => void
   className?: string
   variant?: "default" | "secondary"
+  [key: string]: any
 }) => {
   const baseStyles = "px-4 py-2 rounded-lg font-medium transition-all duration-200"
   const variants = {
@@ -37,7 +39,7 @@ const Button = ({
   }
 
   return (
-    <button onClick={onClick} className={`${baseStyles} ${variants[variant]} ${className}`}>
+    <button onClick={onClick} className={`${baseStyles} ${variants[variant]} ${className}`} {...props}>
       {children}
     </button>
   )
